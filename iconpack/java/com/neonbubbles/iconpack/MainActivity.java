@@ -1,6 +1,8 @@
 package com.neonbubbles.iconpack;
 
 import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.content.pm.ResolveInfo;
 import android.graphics.Color;
@@ -11,6 +13,7 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 import java.io.InputStream;
 import java.util.List;
 import java.util.Scanner;
@@ -48,6 +51,16 @@ public class MainActivity extends Activity {
         box.addView(text("Choose this icon pack in your launcher's settings.\n\n"
                 + (total - missing.size()) + " of " + total + " apps have their own neon icon.", 16, Color.WHITE));
         if (!missing.isEmpty()) {
+            Button copy = new Button(this);
+            copy.setText("Copy list");
+            copy.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE))
+                            .setPrimaryClip(ClipData.newPlainText("Missing apps", list.toString()));
+                    Toast.makeText(MainActivity.this, "Copied", Toast.LENGTH_SHORT).show();
+                }
+            });
+            box.addView(copy);
             Button b = new Button(this);
             b.setText("Share missing apps");
             b.setOnClickListener(new View.OnClickListener() {

@@ -14,7 +14,7 @@ The icon pack needs a launcher that supports icon packs. It has no ads and no in
 
 ## Add or change an icon
 
-1. Open the **Neon Bubbles** app on the phone and tap **Share missing apps**. Each line reads `Name | package/activity`.
+1. Open the **Neon Bubbles** app on the phone and tap **Copy list**. Each line reads `Name | package/activity`.
 2. Add or edit an entry in `iconpack/apps.json`:
 
    ```json
