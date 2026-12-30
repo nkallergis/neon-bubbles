@@ -1,0 +1,7 @@
+iconpack/build/
+__pycache__/
+*.keystore
+*.jks
+*.pass
+*.idsig
+dist/
