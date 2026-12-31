@@ -1,9 +1,11 @@
-"""Draws the neon icons listed in apps.json into build/res/drawable-nodpi, plus a preview sheet."""
+"""Draws the icons listed in apps.json, in the current theme, into build/res/drawable-nodpi, plus a preview sheet."""
 import io, json, re, sys
 from multiprocessing import Pool
 from pathlib import Path
 import cairosvg, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+import paper
+from themes import NAME, THEME
 
 HERE = Path(__file__).parent
 S, OUT = 512, 192            # working size, exported size
@@ -43,14 +45,18 @@ def compose(light):
 
 def ring(hue): return neon(mask(f'<circle cx="12" cy="12" r="{R}"/>', .5), hue)
 def job(app):
-    im = compose(ring(app["color"]) + neon(symbol(app["symbol"]), PARTNER[app["color"]]))
+    if NAME == "paper-circles":
+        im = paper.compose(app["color"], symbol(app["symbol"], .54), len(app["name"]) + ord(app["symbol"][0]))
+    else:
+        im = compose(ring(app["color"]) + neon(symbol(app["symbol"]), PARTNER[app["color"]]))
     im.save(HERE / f'build/res/drawable-nodpi/{slug(app["symbol"])}.png', optimize=True)
 
 def extras(d):
-    for i, h in enumerate(HUES): compose(ring(h)).save(d / f"iconback_{i}.png", optimize=True)
+    for i, h in enumerate(HUES): (paper.compose(h, shift=i) if NAME == "paper-circles" else compose(ring(h))).save(d / f"iconback_{i}.png", optimize=True)
     y, x = np.mgrid[0:OUT, 0:OUT]                          # opaque = cut away from un-themed icons
     m = np.clip((np.hypot(x - 95.5, y - 95.5) - OUT * .31), 0, 1) * 255
     Image.fromarray(np.dstack([np.zeros((OUT, OUT, 3)), m]).astype(np.uint8), "RGBA").save(d / "iconmask.png")
+    if NAME == "paper-circles": return paper.pack_icon().save(d / "pack_icon.png")
     b = lambda x, y, r, h: neon(mask(f'<circle cx="{x}" cy="{y}" r="{r}"/>', .8), h)
     compose(ring("blue") + b(9.2, 13.6, 3.6, "blue") + b(15.4, 9.6, 2.6, "pink") + b(15.6, 15.8, 1.3, "purple")).save(d / "pack_icon.png")
 
@@ -61,11 +67,11 @@ def main():
     with Pool() as p: p.map(job, apps)
     extras(d)
     cols = 12; c = 150; rows = -(-len(apps) // cols)
-    sh = Image.new("RGB", (cols * c + 40, rows * c + 40), (4, 3, 10))
+    sh = Image.new("RGB", (cols * c + 40, rows * c + 40), "#" + THEME["background"])
     for k, a in enumerate(apps):
-        im = Image.open(d / f'{slug(a["symbol"])}.png').resize((136, 136), 1)
+        im = Image.open(d / f'{slug(a["symbol"])}.png').convert("RGBA").resize((136, 136), 1)
         sh.paste(im, (27 + k % cols * c, 27 + k // cols * c), im)
     (HERE.parent / "preview").mkdir(exist_ok=True)
-    sh.save(HERE.parent / "preview/icons.png")
+    sh.save(HERE.parent / "preview" / THEME["preview"])
     print(len(apps), "icons")
 if __name__ == "__main__": main()

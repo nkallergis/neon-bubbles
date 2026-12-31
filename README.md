@@ -1,6 +1,7 @@
 # Neon Bubbles
 
-A matching neon theme for Android: wallpaper, keyboard background and icon pack.
+A matching neon theme for Android: wallpaper, keyboard background and icon pack. The same 168 icons also come
+as a calmer pack, [Paper Circles](#paper-circles).
 
 <img src="wallpaper/neon-bubbles-wallpaper.png" width="220"> <img src="preview/icons.png" width="420">
 
@@ -11,6 +12,14 @@ A matching neon theme for Android: wallpaper, keyboard background and icon pack.
 | Icon pack (168 icons) | [Download the latest APK](https://github.com/nkallergis/neon-bubbles/releases/latest) | Install, then choose it in your launcher's icon settings |
 
 The icon pack needs a launcher that supports icon packs. It has no ads and no internet permission.
+
+## Paper Circles
+
+<img src="preview/paper-circles.png" width="420">
+
+The same icons on discs of worn paper in teal, slate, red and sand. It is a separate app, so both packs can be
+installed at the same time. Download `paper-circles-….apk` from the
+[latest release](https://github.com/nkallergis/neon-bubbles/releases/latest).
 
 ## Add or change an icon
 
@@ -23,6 +32,9 @@ The icon pack needs a launcher that supports icon packs. It has no ads and no in
 
    - `symbol` is a file in `iconpack/symbols/`. Copy new ones from [Lucide](https://lucide.dev), or draw a 24 × 24 line SVG. Use each symbol once.
    - `color` is the ring: `blue`, `deep`, `pink` or `purple`. The symbol gets the matching opposite colour.
+     In Paper Circles the discs are teal, slate, red and sand, in that order.
+   - One entry covers both packs. Their looks are in `iconpack/render.py` and `iconpack/paper.py`, and their names in
+     `iconpack/themes.py`.
 3. Push to `main`. GitHub Actions builds and publishes a new release.
 
 To build on your own computer (Ubuntu or Debian):

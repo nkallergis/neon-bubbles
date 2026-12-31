@@ -35,7 +35,7 @@ public class MainActivity extends Activity {
         int total = 0;
         for (ResolveInfo r : all) {
             String pkg = r.activityInfo.packageName;
-            if (pkg.equals(getPackageName())) continue;
+            if (pkg.startsWith("com.neonbubbles.")) continue; // This app and the other themes.
             total++;
             String c = pkg + "/" + r.activityInfo.name;
             if (!filter.contains("{" + c + "}")) missing.add(r.loadLabel(getPackageManager()) + " | " + c);
@@ -47,9 +47,9 @@ public class MainActivity extends Activity {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(p, p * 2, p, p);
-        box.addView(text("Neon Bubbles", 28, 0xFF19D3FF));
+        box.addView(text(getApplicationInfo().loadLabel(getPackageManager()).toString(), 28, color("accent")));
         box.addView(text("Choose this icon pack in your launcher's settings.\n\n"
-                + (total - missing.size()) + " of " + total + " apps have their own neon icon.", 16, Color.WHITE));
+                + (total - missing.size()) + " of " + total + " apps have their own icon.", 16, Color.WHITE));
         if (!missing.isEmpty()) {
             Button copy = new Button(this);
             copy.setText("Copy list");
@@ -71,15 +71,20 @@ public class MainActivity extends Activity {
                 }
             });
             box.addView(b);
-            TextView t = text(list.toString(), 12, 0xFFFF8AD0);
+            TextView t = text(list.toString(), 12, color("soft"));
             t.setTextIsSelectable(true);
             box.addView(t);
         }
         ScrollView sv = new ScrollView(this);
-        sv.setBackgroundColor(0xFF04030A);
+        sv.setBackgroundColor(color("background"));
         sv.setFillViewport(true);
         sv.addView(box);
         setContentView(sv);
+    }
+
+    /** One of the theme's colours, written by themes.py. */
+    private int color(String name) {
+        return getResources().getColor(getResources().getIdentifier(name, "color", getPackageName()));
     }
 
     private TextView text(String s, int sp, int color) {
