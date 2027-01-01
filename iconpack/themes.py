@@ -3,7 +3,7 @@ import os
 THEMES = {
     "neon-bubbles": dict(label="Neon Bubbles", package="com.neonbubbles.iconpack",
                          accent="19D3FF", soft="FF8AD0", background="04030A", preview="icons.png"),
-    "paper-circles": dict(label="Paper Circles", package="com.neonbubbles.papercircles",
+    "paper-circles": dict(label="Paper Circles", package="io.github.nkallergis.papercircles",
                           accent="D27E13", soft="C9B798", background="0E1118", preview="paper-circles.png"),
 }
 NAME = os.environ.get("THEME", "neon-bubbles")

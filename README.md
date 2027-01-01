@@ -1,7 +1,10 @@
-# Neon Bubbles
+# Icon packs
 
-A matching neon theme for Android: wallpaper, keyboard background and icon pack. The same 168 icons also come
-as a calmer pack, [Paper Circles](#paper-circles).
+Two looks for the same 168 Android app icons: **Neon Bubbles** and [**Paper Circles**](#paper-circles).
+
+## Neon Bubbles
+
+A matching neon theme for Android: wallpaper, keyboard background and icon pack.
 
 <img src="wallpaper/neon-bubbles-wallpaper.png" width="220"> <img src="preview/icons.png" width="420">
 
@@ -9,7 +12,7 @@ as a calmer pack, [Paper Circles](#paper-circles).
 | --- | --- | --- |
 | Wallpaper (1080 × 2400) | `wallpaper/neon-bubbles-wallpaper.png` | Set it from your gallery app |
 | Keyboard background | `keyboard/neon-bubbles-swiftkey.png` | SwiftKey → Themes → Custom → Start → Add Image |
-| Icon pack (168 icons) | [Download the latest APK](https://github.com/nkallergis/neon-bubbles/releases/latest) | Install, then choose it in your launcher's icon settings |
+| Icon pack (168 icons) | [Download the latest APK](https://github.com/nkallergis/icon-packs/releases/latest) | Install, then choose it in your launcher's icon settings |
 
 The icon pack needs a launcher that supports icon packs. It has no ads and no internet permission.
 
@@ -19,7 +22,7 @@ The icon pack needs a launcher that supports icon packs. It has no ads and no in
 
 The same icons on discs of worn paper in teal, slate, red and sand. It is a separate app, so both packs can be
 installed at the same time. Download `paper-circles-….apk` from the
-[latest release](https://github.com/nkallergis/neon-bubbles/releases/latest).
+[latest release](https://github.com/nkallergis/icon-packs/releases/latest).
 
 ## Add or change an icon
 

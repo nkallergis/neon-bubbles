@@ -35,7 +35,7 @@ public class MainActivity extends Activity {
         int total = 0;
         for (ResolveInfo r : all) {
             String pkg = r.activityInfo.packageName;
-            if (pkg.startsWith("com.neonbubbles.")) continue; // This app and the other themes.
+            if (pkg.equals("com.neonbubbles.iconpack") || pkg.equals("io.github.nkallergis.papercircles")) continue; // The themes.
             total++;
             String c = pkg + "/" + r.activityInfo.name;
             if (!filter.contains("{" + c + "}")) missing.add(r.loadLabel(getPackageManager()) + " | " + c);
