@@ -80,7 +80,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version="1.0.${{ github.run_number }}"
-          apk="neon-bubbles-$version.apk"
-          mv dist/neon-bubbles-iconpack.apk "$apk"
-          gh release create "v$version" "$apk" wallpaper/neon-bubbles-wallpaper.png keyboard/neon-bubbles-swiftkey.png \
-            --target "$GITHUB_SHA" --title "Neon Bubbles $version" --generate-notes
+          for f in dist/*-iconpack.apk; do mv "$f" "$(basename "$f" -iconpack.apk)-$version.apk"; done
+          gh release create "v$version" *-"$version".apk wallpaper/neon-bubbles-wallpaper.png keyboard/neon-bubbles-swiftkey.png \
+            --target "$GITHUB_SHA" --title "Icon packs $version" --generate-notes
